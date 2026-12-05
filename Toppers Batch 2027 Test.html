@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toppers Batch 2027 — Objective Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --or:#ff6a00; --or2:#ff9a2e; --or-soft:#fff1e6;
+  --bk:#111111; --bk2:#1e1e1e; --wh:#ffffff;
+  --gray:#6b6b6b; --line:#ececec;
+  --ok:#17a34a; --bad:#e23b3b; --mark:#6d28d9;
+  --shadow:0 10px 30px rgba(0,0,0,.10);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans Devanagari','Poppins',sans-serif;
+  background:#fafafa; color:var(--bk); line-height:1.6;
+  overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer;border:none}
+.en{font-family:'Poppins',sans-serif}
+.hand{font-family:'Kalam',cursive}
+
+/* ---------- Screens ---------- */
+.screen{display:none}
+.screen.active{display:block;animation:fadeUp .5s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* ---------- Navbar ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;background:var(--bk);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 20px;border-bottom:4px solid var(--or);
+}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;cursor:pointer}
+.badge{
+  width:46px;height:46px;border-radius:50%;background:var(--bk2);
+  border:3px solid var(--or);display:grid;place-items:center;font-size:22px;
+  box-shadow:0 0 0 3px rgba(255,106,0,.25);
+}
+.brand b{font-family:'Poppins';font-weight:900;letter-spacing:.5px;font-size:17px;line-height:1}
+.brand b span{color:var(--or)}
+.brand small{display:block;font-size:10px;color:#bbb;letter-spacing:1px}
+.nav-links{display:flex;gap:6px}
+.nav-links a{color:#fff;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:30px;transition:.25s}
+.nav-links a:hover{background:var(--or)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;background:#fff;
+  padding:50px 20px 90px;
+}
+.hero::before{ /* dot pattern */
+  content:"";position:absolute;right:0;top:0;width:220px;height:220px;
+  background-image:radial-gradient(var(--or) 2.5px,transparent 3px);
+  background-size:18px 18px;opacity:.55;
+}
+.hero::after{ /* orange swoosh */
+  content:"";position:absolute;left:-10%;right:-10%;bottom:-60px;height:130px;
+  background:var(--bk);border-radius:50% 50% 0 0;border-top:14px solid var(--or);
+}
+.hero-in{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;position:relative;z-index:2}
+.tagline{color:var(--bk);font-size:20px;display:inline-block;border-bottom:3px solid var(--or);margin-bottom:10px;animation:slideIn .8s ease both}
+.h-title{font-family:'Poppins';font-weight:900;line-height:.95}
+.h-title .t1{font-size:clamp(44px,8vw,86px);display:block;animation:slideIn .7s .1s ease both}
+.h-title .t2{font-size:clamp(48px,9vw,96px);display:block;color:var(--or);animation:slideIn .7s .25s ease both}
+.brush{
+  display:inline-block;margin-top:8px;padding:2px 34px;color:#fff;
+  font-size:clamp(38px,7vw,70px);
+  background:var(--or);clip-path:polygon(3% 10%,100% 0,96% 50%,100% 100%,0 92%,4% 50%);
+  animation:pop .6s .45s cubic-bezier(.2,1.6,.4,1) both;
+}
+@keyframes slideIn{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-6deg)}to{opacity:1;transform:none}}
+.mission{font-family:'Poppins';font-weight:800;font-style:italic;font-size:22px;margin:18px 0 22px}
+.mission span{color:var(--or)}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 26px;border-radius:40px;font-weight:700;font-size:16px;transition:.25s;text-decoration:none;
+}
+.btn-or{background:var(--or);color:#fff;box-shadow:0 8px 20px rgba(255,106,0,.35)}
+.btn-or:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(255,106,0,.45)}
+.btn-bk{background:var(--bk);color:#fff}
+.btn-bk:hover{background:#333;transform:translateY(-3px)}
+.btn-line{background:#fff;color:var(--bk);border:2px solid var(--bk)}
+.btn-line:hover{background:var(--bk);color:#fff}
+
+/* Emblem */
+.emblem-wrap{display:grid;place-items:center}
+.emblem{
+  position:relative;width:min(300px,70vw);aspect-ratio:1;border-radius:50%;
+  background:var(--bk);display:grid;place-items:center;text-align:center;color:#fff;
+  border:10px solid var(--or);box-shadow:0 20px 50px rgba(0,0,0,.25);
+  animation:float 4s ease-in-out infinite;
+}
+.emblem::before{
+  content:"";position:absolute;inset:-26px;border-radius:50%;
+  border:3px dashed var(--or);animation:spin 18s linear infinite;
+}
+.emblem .cap{font-size:58px;line-height:1}
+.emblem .e1{font-family:'Poppins';font-weight:900;font-size:clamp(28px,6vw,40px);color:var(--or);line-height:1}
+.emblem .e2{font-family:'Poppins';font-weight:800;letter-spacing:3px;font-size:18px}
+.emblem .e3{font-family:'Poppins';font-weight:900;font-size:26px;background:var(--or);padding:0 14px;border-radius:6px;display:inline-block;margin-top:4px}
+.emblem small{display:block;font-size:10px;color:#ccc;margin-top:6px}
+.orb{position:absolute;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#fff;box-shadow:var(--shadow)}
+.orb.o1{top:-10px;left:-14px;animation:float 3s ease-in-out infinite}
+.orb.o2{bottom:4px;right:-20px;animation:float 3.6s .5s ease-in-out infinite}
+.orb.o3{bottom:-8px;left:10px;animation:float 3.2s 1s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+
+/* Section */
+.section{max-width:1100px;margin:auto;padding:60px 20px}
+.sec-title{text-align:center;margin-bottom:34px}
+.sec-title h2{font-size:clamp(26px,4vw,36px);font-weight:800}
+.sec-title h2 span{color:var(--or)}
+.sec-title p{color:var(--gray)}
+.sec-title .bar{width:70px;height:5px;border-radius:5px;background:var(--or);margin:10px auto 0}
+
+/* Model cards */
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{
+  background:#fff;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+  transition:.35s;position:relative;opacity:0;transform:translateY(30px);
+  display:flex;flex-direction:column;
+}
+.card.show{opacity:1;transform:none}
+.card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(255,106,0,.25)}
+.card-top{
+  background:var(--bk);color:#fff;padding:22px;position:relative;overflow:hidden;
+}
+.card-top::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:var(--or);opacity:.9}
+.card-top .num{position:absolute;right:16px;top:12px;z-index:2;font-family:'Poppins';font-weight:900;font-size:40px;color:#fff}
+.card-top .ico{font-size:34px}
+.card-top h3{font-size:22px;font-weight:800;margin-top:4px}
+.card-top p{color:#ddd;font-size:14px}
+.card-body{padding:20px;flex:1;display:flex;flex-direction:column}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.meta div{background:var(--or-soft);border-radius:12px;padding:8px;text-align:center}
+.meta b{display:block;font-family:'Poppins';font-size:20px;color:var(--or)}
+.meta small{font-size:12px;color:var(--gray)}
+.best{font-size:13px;color:var(--gray);margin-bottom:14px;min-height:20px}
+.best b{color:var(--ok)}
+.card .btn{justify-content:center;margin-top:auto}
+
+/* Instructions */
+.rules{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:26px;border-left:8px solid var(--or)}
+.rules li{list-style:none;padding:8px 0 8px 34px;position:relative;border-bottom:1px dashed var(--line)}
+.rules li:last-child{border:0}
+.rules li::before{content:"✓";position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:18px;height:18px;border-radius:6px;display:inline-block;border:2px solid var(--line);background:#fff}
+.dot.ans{background:var(--or);border-color:var(--or)}
+.dot.skip{border-color:var(--bad);background:#fff0f0}
+.dot.mk{background:var(--mark);border-color:var(--mark)}
+
+footer{
+  background:var(--bk);color:#fff;text-align:center;padding:40px 20px 30px;
+  border-top:8px solid var(--or);
+}
+footer .hand{font-size:clamp(24px,4vw,34px)}
+footer .hand span{color:var(--or)}
+footer small{color:#888}
+
+/* ---------- Test screen ---------- */
+.t-head{
+  position:sticky;top:0;z-index:40;background:var(--bk);color:#fff;
+  padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  border-bottom:4px solid var(--or);
+}
+.t-head .ttl{flex:1;min-width:150px}
+.t-head .ttl b{display:block;font-size:16px}
+.t-head .ttl small{color:#bbb;font-size:12px}
+.timer{
+  font-family:'Poppins';font-weight:800;font-size:18px;background:var(--or);
+  padding:6px 14px;border-radius:30px;display:flex;align-items:center;gap:6px;
+}
+.timer.low{background:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.t-head .btn{padding:8px 16px;font-size:14px}
+.pal-toggle{display:none;background:#fff;color:var(--bk)}
+.progress{height:6px;background:#2a2a2a;position:sticky;top:0}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .4s}
+
+.t-wrap{max-width:1150px;margin:auto;padding:22px 16px 40px;display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}
+.qcard{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:26px;position:relative;overflow:hidden}
+.qcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--or)}
+.q-anim{animation:qIn .4s ease both}
+@keyframes qIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.qno{background:var(--bk);color:#fff;padding:4px 14px;border-radius:30px;font-weight:700;font-size:14px}
+.mark-tag{font-size:13px;color:var(--mark);font-weight:700;display:none}
+.mark-tag.on{display:inline}
+.qtext{font-size:clamp(18px,2.4vw,21px);font-weight:700;margin-bottom:18px}
+.opts{display:grid;gap:12px}
+.opt{
+  display:flex;align-items:center;gap:14px;text-align:left;width:100%;
+  background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 16px;
+  font-size:17px;transition:.2s;color:var(--bk);
+}
+.opt:hover{border-color:var(--or);background:var(--or-soft);transform:translateX(4px)}
+.opt .l{
+  flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:#f1f1f1;font-family:'Poppins';font-weight:700;transition:.2s;
+}
+.opt.sel{border-color:var(--or);background:var(--or-soft);box-shadow:0 6px 16px rgba(255,106,0,.18)}
+.opt.sel .l{background:var(--or);color:#fff;animation:pop .35s ease}
+.q-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;justify-content:space-between}
+.q-actions .grp{display:flex;gap:10px;flex-wrap:wrap}
+.q-actions .btn{padding:10px 18px;font-size:15px}
+.btn-mark{background:#f3ecff;color:var(--mark)}
+.btn-mark:hover{background:var(--mark);color:#fff}
+.btn-clear{background:#f2f2f2;color:var(--bk)}
+.btn-clear:hover{background:#e3e3e3}
+.kbd{font-size:12px;color:var(--gray);margin-top:14px}
+
+.palette{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:20px;position:sticky;top:90px}
+.palette h4{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.pal-close{display:none;background:#f1f1f1;width:32px;height:32px;border-radius:50%;font-size:18px}
+.stats-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px;text-align:center;font-size:12px}
+.stats-mini div{background:#f7f7f7;border-radius:10px;padding:6px}
+.stats-mini b{display:block;font-family:'Poppins';font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;max-height:46vh;overflow:auto;padding:3px}
+.pb{
+  aspect-ratio:1;border-radius:10px;border:2px solid var(--line);background:#fff;
+  font-family:'Poppins';font-weight:600;font-size:13px;transition:.2s;color:var(--bk)
+}
+.pb:hover{transform:scale(1.1)}
+.pb.skip{border-color:var(--bad);background:#fff0f0}
+.pb.ans{background:var(--or);border-color:var(--or);color:#fff}
+.pb.mk{background:var(--mark);border-color:var(--mark);color:#fff}
+.pb.cur{outline:3px solid var(--bk);outline-offset:2px}
+.palette .legend{font-size:12px}
+.palette .btn{width:100%;justify-content:center;margin-top:16px}
+.overlay{display:none}
+
+/* ---------- Result ---------- */
+.res-hero{background:var(--bk);color:#fff;padding:40px 20px 70px;text-align:center;position:relative;overflow:hidden}
+.res-hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-50px;height:90px;background:#fafafa;border-radius:50% 50% 0 0;border-top:10px solid var(--or)}
+.res-hero h2{font-size:clamp(24px,4vw,34px)}
+.res-hero h2 span{color:var(--or)}
+.ring{position:relative;width:190px;height:190px;margin:20px auto 6px}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14}
+.ring .bg{stroke:#2d2d2d}
+.ring .fg{stroke:var(--or);stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;align-content:center}
+.ring .val b{font-family:'Poppins';font-size:44px;font-weight:900;line-height:1}
+.ring .val small{color:#bbb}
+.remark{font-size:20px;font-weight:700;position:relative;z-index:2}
+.res-cards{max-width:900px;margin:-20px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative;z-index:3}
+.rc{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:16px;text-align:center;animation:fadeUp .6s ease both}
+.rc:nth-child(2){animation-delay:.1s}.rc:nth-child(3){animation-delay:.2s}.rc:nth-child(4){animation-delay:.3s}
+.rc b{display:block;font-family:'Poppins';font-size:28px}
+.rc.g b{color:var(--ok)} .rc.r b{color:var(--bad)} .rc.s b{color:var(--gray)} .rc.t b{color:var(--or)}
+.res-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0 10px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+.filters button{padding:7px 16px;border-radius:30px;background:#fff;border:2px solid var(--line);font-weight:600;transition:.2s}
+.filters button.on{background:var(--bk);color:#fff;border-color:var(--bk)}
+.rv{background:#fff;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.06);padding:18px;margin-bottom:14px;border-left:6px solid var(--gray);animation:fadeUp .4s ease both}
+.rv.c{border-left-color:var(--ok)} .rv.w{border-left-color:var(--bad)}
+.rv .h{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:6px}
+.rv .h b{color:var(--or)}
+.st{padding:2px 10px;border-radius:20px;font-weight:700;font-size:12px;white-space:nowrap}
+.st.c{background:#e8f8ee;color:var(--ok)} .st.w{background:#fdecec;color:var(--bad)} .st.s{background:#f1f1f1;color:var(--gray)}
+.rv .qt{font-weight:700;margin-bottom:8px}
+.rv ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rv li{padding:6px 10px;border-radius:10px;background:#f8f8f8;font-size:15px}
+.rv li.right{background:#e8f8ee;color:#0d6b31;font-weight:700}
+.rv li.wrong{background:#fdecec;color:#a11d1d;text-decoration:line-through}
+.note{margin-top:8px;font-size:13px;background:var(--or-soft);border-radius:10px;padding:8px 12px;color:#7a3a00}
+
+/* Floating dashboard button (result screen) */
+.dash-fab{
+  position:fixed;right:18px;bottom:18px;z-index:60;
+  display:flex;align-items:center;gap:8px;
+  background:var(--or);color:#fff;font-weight:700;font-size:15px;
+  padding:13px 20px;border-radius:40px;border:3px solid var(--bk);
+  box-shadow:0 10px 26px rgba(255,106,0,.45);
+  animation:fabIn .6s 1s cubic-bezier(.2,1.5,.4,1) both, fabPulse 2.4s 2s ease-in-out infinite;
+  transition:transform .2s;
+}
+.dash-fab:hover{transform:translateY(-4px) scale(1.05)}
+@keyframes fabIn{from{opacity:0;transform:translateY(60px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes fabPulse{0%,100%{box-shadow:0 10px 26px rgba(255,106,0,.45)}50%{box-shadow:0 10px 26px rgba(255,106,0,.45),0 0 0 10px rgba(255,106,0,.15)}}
+@media (max-width:600px){.dash-fab{right:14px;bottom:14px;padding:12px 16px;font-size:14px}}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:100;padding:16px;backdrop-filter:blur(3px)}
+.modal.open{display:grid;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.mbox{background:#fff;border-radius:24px;max-width:440px;width:100%;padding:26px;text-align:center;animation:pop .4s cubic-bezier(.2,1.4,.4,1) both;border-top:8px solid var(--or)}
+.mbox .big{font-size:46px}
+.mbox h3{font-size:22px;margin:4px 0}
+.mbox p{color:var(--gray);margin-bottom:14px}
+.mbox input{width:100%;padding:13px 16px;border-radius:14px;border:2px solid var(--line);font-size:16px;font-family:inherit;outline:none;transition:.2s;margin-bottom:16px}
+.mbox input:focus{border-color:var(--or)}
+.mbox .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.sum div{background:#f7f7f7;border-radius:12px;padding:8px;font-size:12px}
+.sum b{display:block;font-family:'Poppins';font-size:22px}
+
+/* saffron flower rain */
+.flower{position:fixed;top:-60px;z-index:300;pointer-events:none;will-change:transform;
+  animation:flowerFall linear forwards}
+.flower img{display:block;width:100%;animation:flowerSpin linear infinite}
+@keyframes flowerFall{
+  0%{transform:translate(0,0)}
+  25%{transform:translate(var(--sx),27vh)}
+  50%{transform:translate(calc(var(--sx)*-1),55vh)}
+  75%{transform:translate(var(--sx),82vh)}
+  100%{transform:translate(0,112vh)}
+}
+@keyframes flowerSpin{to{transform:rotate(360deg)}}
+.full-banner{display:none;position:relative;z-index:2;margin:10px auto 0;width:fit-content;
+  background:linear-gradient(90deg,#ff9933,#ff6a00);color:#fff;font-weight:800;font-size:18px;
+  padding:8px 22px;border-radius:40px;box-shadow:0 8px 24px rgba(255,153,51,.5);animation:pop .6s .8s both}
+.full-banner.on{display:block}
+
+/* confetti */
+.cf{position:fixed;top:-12px;width:10px;height:14px;z-index:200;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .hero-in{grid-template-columns:1fr;text-align:center}
+  .emblem-wrap{order:-1}
+  .models{grid-template-columns:1fr 1fr}
+  .t-wrap{grid-template-columns:1fr}
+  .pal-toggle{display:inline-flex}
+  .palette{
+    position:fixed;left:0;right:0;bottom:0;top:auto;z-index:90;border-radius:24px 24px 0 0;
+    transform:translateY(105%);transition:transform .35s ease;max-height:80vh;overflow:auto;
+  }
+  .palette.open{transform:none}
+  .pal-close{display:inline-block}
+  .grid{grid-template-columns:repeat(8,1fr);max-height:none}
+  .overlay.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:85}
+  .res-cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .nav-links{display:none}
+  .models{grid-template-columns:1fr}
+  .rv ul{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(6,1fr)}
+  .qcard{padding:20px 16px 20px 20px}
+  .opt{font-size:16px;padding:11px 12px}
+  .q-actions .btn{flex:1;justify-content:center}
+  .q-actions .grp{width:100%}
+  .t-head .ttl small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= HOME ================= -->
+<section id="home" class="screen active">
+  <nav class="nav">
+    <div class="brand" onclick="goHome()">
+      <div class="badge">🎓</div>
+      <div><b>TOPPERS <span>BATCH</span></b><small class="en">2027 • OBJECTIVE TEST</small></div>
+    </div>
+    <div class="nav-links">
+      <a href="#models">मॉडल टेस्ट</a>
+      <a href="#rules">निर्देश</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-in">
+      <div>
+        <span class="tagline hand">Study • Learn • Grow • Succeed</span>
+        <h1 class="h-title">
+          <span class="t1">TOPPERS</span>
+          <span class="t2">BATCH</span>
+        </h1>
+        <span class="brush en" style="font-weight:900">2027</span>
+        <p class="mission en">Your Success <span>Our Mission</span></p>
+        <a href="#models" class="btn btn-or">🚀 टेस्ट शुरू करें</a>
+      </div>
+      <div class="emblem-wrap">
+        <div class="emblem">
+          <div>
+            <div class="cap">🎓</div>
+            <div class="e1">TOPPERS</div>
+            <div class="e2">— BATCH —</div>
+            <div class="e3">2027</div>
+            <small class="en">Study • Learn • Grow • Succeed</small>
+          </div>
+          <div class="orb o1">📖</div>
+          <div class="orb o2">🏆</div>
+          <div class="orb o3">📈</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="section" id="models">
+    <div class="sec-title">
+      <h2>अपना <span>मॉडल टेस्ट</span> चुनें</h2>
+      <p>कुल 84 बहुविकल्पीय प्रश्न • 3 मॉडल</p>
+      <div class="bar"></div>
+    </div>
+    <div class="models" id="modelGrid"></div>
+  </main>
+
+  <section class="section" id="rules" style="padding-top:0">
+    <div class="sec-title"><h2>परीक्षा <span>निर्देश</span></h2><div class="bar"></div></div>
+    <ul class="rules">
+      <li>हर प्रश्न के लिए 1 मिनट का समय है। समय खत्म होते ही टेस्ट अपने आप सबमिट हो जाएगा।</li>
+      <li>हर सही उत्तर पर 1 अंक मिलेगा। गलत उत्तर पर कोई नकारात्मक अंक नहीं है।</li>
+      <li>प्रश्न पैलेट से किसी भी प्रश्न पर सीधे जा सकते हैं।</li>
+      <li>जिस प्रश्न पर दोबारा सोचना हो, उसे "Review के लिए Mark" करें।</li>
+      <li>कीबोर्ड पर 1–4 से उत्तर चुनें, ← → से प्रश्न बदलें।</li>
+      <li>सबमिट के बाद हर प्रश्न का सही उत्तर और व्याख्या नोट देख सकते हैं।</li>
+    </ul>
+    <div class="legend" style="justify-content:center;margin-top:18px">
+      <span><i class="dot"></i>नहीं देखा</span>
+      <span><i class="dot skip"></i>देखा, उत्तर नहीं दिया</span>
+      <span><i class="dot ans"></i>उत्तर दिया</span>
+      <span><i class="dot mk"></i>Review के लिए Mark</span>
+    </div>
+  </section>
+
+  <footer>
+    <div class="hand">Together Towards<br>A <span>Bright Future...</span></div>
+    <small class="en">© 2027 Toppers Batch • Your Success Our Mission</small>
+  </footer>
+</section>
+
+<!-- ================= TEST ================= -->
+<section id="test" class="screen">
+  <div class="t-head">
+    <div class="ttl"><b id="tTitle">मॉडल टेस्ट</b><small id="tSub"></small></div>
+    <div class="timer" id="timer">⏱ <span id="tTime">00:00</span></div>
+    <button class="btn pal-toggle" onclick="togglePalette(true)">☰ प्रश्न</button>
+    <button class="btn btn-or" onclick="askSubmit()">सबमिट</button>
+  </div>
+  <div class="progress"><i id="prog"></i></div>
+
+  <div class="t-wrap">
+    <div class="qcard" id="qcard">
+      <div class="q-top">
+        <span class="qno" id="qNo">प्रश्न 1 / 22</span>
+        <span class="mark-tag" id="markTag">🔖 Review के लिए Marked</span>
+      </div>
+      <div class="qtext" id="qText"></div>
+      <div class="opts" id="opts"></div>
+      <div class="q-actions">
+        <div class="grp">
+          <button class="btn btn-mark" onclick="toggleMark()">🔖 Mark</button>
+          <button class="btn btn-clear" onclick="clearAns()">✖ Clear</button>
+        </div>
+        <div class="grp">
+          <button class="btn btn-line" id="prevBtn" onclick="go(-1)">← पिछला</button>
+          <button class="btn btn-bk" id="nextBtn" onclick="go(1)">अगला →</button>
+        </div>
+      </div>
+      <p class="kbd">💡 कीबोर्ड: 1–4 उत्तर चुनें • ← → प्रश्न बदलें</p>
+    </div>
+
+    <aside class="palette" id="palette">
+      <h4>प्रश्न पैलेट <button class="pal-close" onclick="togglePalette(false)">×</button></h4>
+      <div class="stats-mini">
+        <div><b id="cAns" style="color:var(--or)">0</b>उत्तर दिए</div>
+        <div><b id="cMk" style="color:var(--mark)">0</b>Marked</div>
+        <div><b id="cLeft">0</b>बाकी</div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="legend">
+        <span><i class="dot ans"></i>उत्तर</span>
+        <span><i class="dot skip"></i>छोड़ा</span>
+        <span><i class="dot mk"></i>Mark</span>
+      </div>
+      <button class="btn btn-or" onclick="askSubmit()">✅ टेस्ट सबमिट करें</button>
+    </aside>
+  </div>
+  <div class="overlay" id="overlay" onclick="togglePalette(false)"></div>
+</section>
+
+<!-- ================= RESULT ================= -->
+<section id="result" class="screen">
+  <div class="res-hero">
+    <h2>शाबाश, <span id="rName">Student</span>! 🎉</h2>
+    <p id="rModel" style="color:#bbb"></p>
+    <div class="ring">
+      <svg width="190" height="190"><circle class="bg" cx="95" cy="95" r="80"/><circle class="fg" id="ringFg" cx="95" cy="95" r="80"/></svg>
+      <div class="val"><b id="rPct">0%</b><small id="rScore">0 / 0</small></div>
+    </div>
+    <p class="remark" id="rRemark"></p>
+    <div class="full-banner" id="fullBanner">🌼 पूरे अंक! आप असली Topper हैं! 🌼</div>
+  </div>
+
+  <div class="res-cards">
+    <div class="rc g"><b id="rC">0</b>सही</div>
+    <div class="rc r"><b id="rW">0</b>गलत</div>
+    <div class="rc s"><b id="rS">0</b>छोड़े</div>
+    <div class="rc t"><b id="rT">0:00</b>समय लगा</div>
+  </div>
+
+  <div class="section" style="padding-top:20px">
+    <div class="res-btns">
+      <button class="btn btn-or" onclick="retry()">🔁 दोबारा दें</button>
+      <button class="btn btn-bk" onclick="goDashboard()">📊 डैशबोर्ड पर जाएँ</button>
+    </div>
+    <div class="sec-title" style="margin-bottom:16px"><h2>उत्तर <span>समीक्षा</span></h2><div class="bar"></div></div>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">सभी</button>
+      <button data-f="c">✔ सही</button>
+      <button data-f="w">✖ गलत</button>
+      <button data-f="s">— छोड़े</button>
+    </div>
+    <div id="review"></div>
+    <div class="res-btns">
+      <button class="btn btn-bk" onclick="goDashboard()">📊 डैशबोर्ड पर वापस जाएँ</button>
+    </div>
+  </div>
+  <button class="dash-fab" onclick="goDashboard()" title="डैशबोर्ड">📊 <span>डैशबोर्ड</span></button>
+  <footer>
+    <div class="hand">Together Towards<br>A <span>Bright Future...</span></div>
+  </footer>
+</section>
+
+<!-- ================= MODALS ================= -->
+<div class="modal" id="startModal">
+  <div class="mbox">
+    <div class="big" id="smIcon">📝</div>
+    <h3 id="smTitle">मॉडल टेस्ट</h3>
+    <p id="smInfo"></p>
+    <input id="nameInput" maxlength="30" placeholder="अपना नाम लिखें">
+    <div class="row">
+      <button class="btn btn-line" onclick="closeModal('startModal')">रद्द करें</button>
+      <button class="btn btn-or" onclick="beginTest()">🚀 शुरू करें</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="submitModal">
+  <div class="mbox">
+    <div class="big">📤</div>
+    <h3>टेस्ट सबमिट करें?</h3>
+    <p>सबमिट करने के बाद उत्तर बदल नहीं सकेंगे।</p>
+    <div class="sum">
+      <div><b id="smA" style="color:var(--or)">0</b>उत्तर दिए</div>
+      <div><b id="smM" style="color:var(--mark)">0</b>Marked</div>
+      <div><b id="smL">0</b>बाकी</div>
+    </div>
+    <div class="row">
+      <button class="btn btn-line" onclick="closeModal('submitModal')">वापस जाएँ</button>
+      <button class="btn btn-or" onclick="submitTest()">✅ हाँ, सबमिट करें</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================== QUESTION BANK ===================== */
+/* q = प्रश्न, o = विकल्प, a = सही विकल्प (0=a,1=b,2=c,3=d), n = नोट */
+const CH6 = [
+ {q:"मेरुरज्जु से निकलने वाली मेरु तन्त्रिकाओं की संख्या होती है। (2017)",o:["15 जोड़े","31 जोड़े","21 जोड़े","अनिश्चित"],a:1},
+ {q:"मस्तिष्क उत्तरदायी है (2019, 20)",o:["सोचने के लिए","हृदय स्पंदन के लिए","शरीर का संतुलन बनाने के लिए","उपर्युक्त सभी के लिए"],a:3},
+ {q:"मनुष्य के मस्तिष्क का कौन-सा भाग सर्वाधिक विकसित है?",o:["सेरीब्रम","सेरीबेलम","डायएनसिफेलॉन","इनमें से कोई नहीं"],a:0},
+ {q:"मेड्यूला ऑब्लांगेटा नियन्त्रण करता है (2014)",o:["ऐच्छिक क्रियाएँ","अनैच्छिक क्रियाएँ","प्रतिवर्ती क्रियाएँ","सभी दैहिक क्रियाएँ"],a:1},
+ {q:"हॉर्मोन क्या है? (2014)",o:["प्रोटीन","एमीनो एसिड","साधारण कार्बोनेट","जटिल कार्बोनेट"],a:0},
+ {q:"उस हॉर्मोन का नाम लिखिए जिसका उपयोग बिना निषेचन के बीज रहित फल प्राप्त करने में किया जाता है। (2017)",o:["एथिलीन","जिबरेलिन्स","ऑक्सिन्स","इनमें से कोई नहीं"],a:2},
+ {q:"पतझड़ से सम्बन्धित हॉर्मोन होता है (2015)",o:["ऑक्सिन","जिबरेलिन","एब्सिसिक अम्ल","एथिलीन"],a:2},
+ {q:"निम्नलिखित में से कौन-सा पादप हॉर्मोन है? (2019)",o:["इंसुलिन","थायरॉक्सिन","एस्ट्रोजन","साइटोकाइनिन"],a:3},
+ {q:"निम्नलिखित में कौन पादप हॉर्मोन है? (2015)",o:["फीरोमोन","जिबरेलिन","हिपैरिन","इन्सुलिन"],a:1},
+ {q:"नर जनन अंगों से सम्बन्धित ग्रन्थि है (2014)",o:["ऐपिडिडाइमिस","अधिवृक्क ग्रन्थि","प्रोस्टेट ग्रन्थि","अग्न्याशय"],a:2},
+ {q:"मादा लिंग हॉर्मोन कहलाता है (2014, 17, 18)",o:["एण्ड्रोजन","इन्सुलिन","एस्ट्रोजन","इनमें से कोई नहीं"],a:2},
+ {q:"ऑक्सीटोसिन का स्रावण कहाँ से होता है? (2015)",o:["थाइरॉइड","थाइमस","पिट्यूटरी","एड्रिनल"],a:2},
+ {q:"थाइरॉक्सीन हॉर्मोन की कमी से होता है (2017, 20)",o:["घेंघा रोग","रतौंधी रोग","स्कर्वी रोग","बेरी-बेरी रोग"],a:0},
+ {q:"कैल्सियम तथा फॉस्फोरस के उपापचय के नियन्त्रण हेतु हॉर्मोन स्रावित होता है। (2016)",o:["पैराथाइरॉइड","थाइरॉइड","पिट्यूटरी","अग्न्याशय"],a:0},
+ {q:"वह अन्तःस्रावी ग्रन्थि जो मस्तिष्क में पायी जाती है, है",o:["थाइरॉइड","अधिवृक्क","थाइमस","पीयूष ग्रन्थि"],a:3},
+ {q:"मास्टर ग्रन्थि है (2018)",o:["थाइरॉइड","एड्रीनल","पीनियल काय","पीयूष"],a:3},
+ {q:"मनुष्य में पायी जाने वाली मिश्रित ग्रंथि है (2018)",o:["पिट्यूटरी ग्रंथि","थाइरॉइड ग्रंथि","अग्न्याशय ग्रंथि","एड्रीनल ग्रंथि"],a:2},
+ {q:"इंसुलिन नामक हॉर्मोन स्रावित होता है (2019, 23)",o:["आमाशय से","यकृत से","वृक्कों से","अग्न्याशय से"],a:3},
+ {q:"निम्नलिखित में से कौन-सी प्रक्रिया केवल जन्तुओं में पाई जाती है?",o:["हॉर्मोनीय नियन्त्रण","श्वसन","वृद्धि","तंत्रिकीय नियन्त्रण"],a:3},
+ {q:"घेंघा रोग का नियमन करता है (2020)",o:["थाइरॉक्सिन","एड्रीनेलिन","इंसुलिन","ऑक्सीटोसिन"],a:0},
+ {q:"निम्नलिखित में से कौन टेस्टोस्टेरॉन हॉर्मोन का कार्य नहीं है?",o:["लड़कों में यौवनावस्था के लक्षणों का नियंत्रण","शुक्राणुओं के उत्पादन का नियंत्रण","हड्डियों और पेशियों का विकास","शरीर वृद्धि के लिए उपापचय का नियमन"],a:2},
+ {q:"प्रोटीन के बने होते हैं – (2020)",o:["क्लोरोप्लास्ट","लायसोसोम्स","प्रायन्स","जीन्स"],a:2}
+];
+
+const CH5 = [
+ {q:"प्रकाश संश्लेषण क्रिया में ऑक्सीजन गैस निकलती है (2016)",o:["कार्बन डाइऑक्साइड से","जल से","वायु से","पर्ण हरित के विघटन से"],a:1},
+ {q:"प्रकाश अभिक्रिया होती है। (2016)",o:["माइटोकॉण्ड्रिया में","हरित लवक के ग्रेना में","राइबोसोम में","हरित लवक के स्ट्रोमा में"],a:1,n:"स्रोत की उत्तर-कुंजी में (d) दिया है, पर सही उत्तर (b) ग्रेना है — प्रकाश अभिक्रिया ग्रेना में होती है।"},
+ {q:"क्लोरोप्लास्ट के ग्रेना में बनते हैं (2018)",o:["ATP तथा NAD·2H","ATP तथा ग्लूकोस","ATP तथा NADP·2H","उपर्युक्त सभी"],a:2},
+ {q:"क्लोरोफिल अवशोषित करता है (2022)",o:["जल","खनिज लवण","प्रकाश ऊर्जा","ऑक्सीजन"],a:2},
+ {q:"हरितलवक के स्ट्रोमा में कौन-सी क्रिया होती है? (2016)",o:["प्रकाशीय अभिक्रिया","अप्रकाशीय अभिक्रिया","(a) और (b) दोनों अभिक्रियाएँ","उपरोक्त में से कोई नहीं"],a:1},
+ {q:"पादपों में वायु प्रदूषण कम करने वाली प्रक्रिया है",o:["श्वसन","प्रकाश-संश्लेषण","वाष्पोत्सर्जन","प्रोटीन संश्लेषण"],a:1},
+ {q:"पायरुवेट के विखंडन से यह कार्बन डाइऑक्साइड, जल तथा ऊर्जा देता है और यह क्रिया होती है। (2020)",o:["कोशिकाद्रव्य में","माइटोकॉन्ड्रिया में","हरित लवक में","केन्द्रक में"],a:1},
+ {q:"स्वपोषी पोषण के लिए आवश्यक है। (2019, 20, 22, 23)",o:["कार्बन डाइऑक्साइड तथा जल","क्लोरोफिल","सूर्य का प्रकाश","उपर्युक्त सभी"],a:3},
+ {q:"निम्नलिखित में से कौन विषमपोषी नहीं है? (2022)",o:["फफूँदी","फीताकृमि","यीस्ट","मनी प्लांट"],a:3},
+ {q:"आहारनाल की C के आकार की संरचना है (2015, 16)",o:["आमाशय","ग्रहणी","ग्रसनी","कृमिरूप परिशेषिका"],a:1},
+ {q:"मनुष्य में ग्रासनली की लम्बाई होती है (2018)",o:["5.8 सेमी","25-30 सेमी","1.5 मीटर","15 फीट"],a:1},
+ {q:"मनुष्य में लार ग्रन्थियों की संख्या होती है (2014)",o:["दो जोड़ी","तीन जोड़ी","चार जोड़ी","पाँच जोड़ी"],a:1},
+ {q:"कृमिरूप परिशेषिका .......... का भाग है। (2017)",o:["छोटी आँत","अग्न्याशय","बड़ी आँत (कोलन)","ग्रासनली"],a:2},
+ {q:"मनुष्य में दूध के दाँतों की संख्या कितनी होती है? (2018)",o:["20","24","28","32"],a:0},
+ {q:"मनुष्य के प्रत्येक जबड़े में चर्वणक दन्तों की संख्या होती है। (2015)",o:["2","4","6","8"],a:2},
+ {q:"ग्रासनली द्वार पर लटकी हुई पत्ती के समान कार्टिलेजी रचना कहलाती है। (2014)",o:["एपीफैरिंक्स","एपीग्लोटिस","एल्वियोलाई","श्लेष्मावरण"],a:1},
+ {q:"यकृत स्रावित करता है। (2014, 15, 18)",o:["लार","जठर रस","पित्त रस","अग्न्याशयिक रस"],a:2},
+ {q:"आहारनाल के पेशीय संकुचन को कहते हैं (2014)",o:["स्वांगीकरण","क्रमाकुंचन","परिसंचरण","अवशोषण"],a:1},
+ {q:"जठर रस स्रावित होता है (2018, 23)",o:["अग्न्याशय","छोटी आँत","आमाशय","बड़ी आँत"],a:2},
+ {q:"ट्रिप्सिन एंजाइम क्रिया करता है (2014)",o:["प्रोटीन पर","स्टार्च पर","वसा पर","लवणों पर"],a:0},
+ {q:"निम्न में से विटामिन्स का कौन-सा जोड़ा जल में घुलनशील है? (2017, 18)",o:["विटामिन A तथा B","विटामिन B तथा C","विटामिन C तथा K","विटामिन D तथा B"],a:1},
+ {q:"विटामिन 'C' का अच्छा स्रोत है (2015)",o:["अण्डा","मछली","गेहूँ","संतरा"],a:3},
+ {q:"बेरी-बेरी रोग किस विटामिन की कमी से होता है?",o:["विटामिन B1","विटामिन B2","विटामिन B3","विटामिन B5"],a:0},
+ {q:"निम्नलिखित में से मनुष्य की लार में पाया जाता है (2017)",o:["टायलिन","लाइसोजाइम","पेप्सिन","टायलिन व लाइसोजाइम दोनों"],a:3,n:"स्रोत की उत्तर-कुंजी में (a) दिया है, पर सही उत्तर (d) है — लार में टायलिन और लाइसोजाइम दोनों होते हैं।"},
+ {q:"हीमोग्लोबिन महत्त्वपूर्ण भूमिका निभाता है (2017, 22)",o:["उत्सर्जन में","श्वसन में","पाचन में","वृद्धि में"],a:1},
+ {q:"ऊर्जा की मुद्रा है (2018, 2022)",o:["डी०एन०ए०","आर०एन०ए०","ए०टी०पी०","क्लोरोफिल"],a:2},
+ {q:"ग्लाइकोलाइसिस की प्रक्रिया सम्पन्न होती है (2015)",o:["कोशिका द्रव्य में","राइबोसोम में","माइटोकॉण्ड्रिया में","अन्तः प्रद्रव्यी जालिका में"],a:0},
+ {q:"ग्लाइकोजेनेसिस क्रिया में बनता है (2017)",o:["ग्लूकोज","ग्लाइकोजन","विटामिन्स","प्रोटीन्स"],a:1,n:"स्रोत की उत्तर-कुंजी में (a) दिया है, पर सही उत्तर (b) ग्लाइकोजन है — ग्लाइकोजेनेसिस में ग्लूकोज से ग्लाइकोजन बनता है।"},
+ {q:"ग्लाइकोलाइसिस के अंत में कितने ATP अणुओं का लाभ होता है? (2014)",o:["दो","शून्य","चार","आठ"],a:0},
+ {q:"मानव हृदय में कक्षों (वेश्म) की संख्या होती है। (2014, 20, 23)",o:["एक","दो","तीन","चार"],a:3},
+ {q:"पल्मोनरी (फुफ्फुस) शिरा खुलती है या रुधिर लाती है",o:["दाहिने अलिन्द में","बायें अलिन्द में","बायें निलय में","दाहिने निलय में"],a:1},
+ {q:"प्रकाश संश्लेषण के दौरान निम्न में से कौन-सी एक क्रिया नहीं होती है? (2023)",o:["क्लोरोफिल द्वारा प्रकाश ऊर्जा को अवशोषित करना","प्रकाश ऊर्जा को रासायनिक ऊर्जा में परिवर्तित करना","कार्बन डाइऑक्साइड का कार्बोहाइड्रेट में अपचयन","ग्लूकोज का पाइरुविक अम्ल में विखण्डन"],a:3},
+ {q:"शुद्ध रुधिर को शरीर के विभिन्न भागों में ले जाती है (2014, 18)",o:["शिराएँ","महाशिरा","दायाँ निलय","महाधमनी"],a:3},
+ {q:"वह कौन-सी शिरा है जिसमें शुद्ध रुधिर प्रवाहित होता है? (2018)",o:["पल्मोनरी","ग्रीवा","पोर्टल शिरा","पश्च महाशिरा"],a:0},
+ {q:"निम्नलिखित में कौन-सा जोड़ा प्रकाश संश्लेषण की अभिक्रिया में प्रयोग किया जाता है? (2023)",o:["कार्बन डाइऑक्साइड एवं ऑक्सीजन","जल एवं ऑक्सीजन","जल एवं कार्बन डाइऑक्साइड","कार्बन डाइऑक्साइड एवं नाइट्रोजन"],a:2},
+ {q:"रक्त का लाल रंग किस पदार्थ की उपस्थिति के कारण होता है? (2016)",o:["हीमोग्लोबिन","न्यूक्लिक अम्ल","विटामिन C","पोटैशियम"],a:0},
+ {q:"लसीका में नहीं पायी जाती है (2018)",o:["लाल रुधिर कणिकाएँ","लिम्फोसाइट्स","श्वेत रुधिराणु","उत्सर्जी पदार्थ"],a:0},
+ {q:"पौधों में पत्तियों तक जल एवं खनिज लवण किसके द्वारा स्थानान्तरित होते हैं? (2018, 2023)",o:["फ्लोएम द्वारा","जाइलम द्वारा","मज्जा से","रन्ध्र से"],a:1},
+ {q:"पादप में जाइलम उत्तरदायी है। (NCERT, 2019, 20, 23)",o:["जल का वहन","भोजन का वहन","अमीनो अम्ल का वहन","ऑक्सीजन का वहन"],a:0},
+ {q:"फ्लोएम द्वारा भोजन का स्थानान्तरण होता है (2014, 22)",o:["सुक्रोज के रूप में","प्रोटीन के रूप में","हॉर्मोन्स के रूप में","वसा के रूप में"],a:0},
+ {q:"पौधों में भोजन का स्थानान्तरण होता है (2014)",o:["जाइलम द्वारा","फ्लोएम द्वारा","कॉर्टेक्स द्वारा","मज्जा द्वारा"],a:1},
+ {q:"डिक्सन एवं जौली सम्बन्धित हैं (2018)",o:["रसारोहण से","परासरण से","अवशोषण से","विसरण से"],a:0},
+ {q:"निम्नलिखित में से कौन-सा त्वचा का कार्य नहीं है? (2016)",o:["संवेदना","सुरक्षा","लैंगिक लक्षण","उत्सर्जन"],a:2},
+ {q:"मनुष्य में दुग्ध ग्रन्थि (स्तन ग्रन्थि) रूपान्तरित रचना है (2018)",o:["स्वेद ग्रन्थि की","तेल ग्रन्थि की","लार ग्रन्थि की","जठर ग्रन्थि की"],a:0,n:"स्रोत की उत्तर-कुंजी में (b) दिया है, पर सही उत्तर (a) है — स्तन ग्रन्थि रूपान्तरित स्वेद ग्रन्थि है।"},
+ {q:"अमोनिया का यूरिया में परिवर्तन करता है। (2018)",o:["अग्न्याशय","यकृत","आमाशय","वृक्क"],a:1},
+ {q:"मनुष्य में वृक्क एक तंत्र का भाग है जो संबंधित है (2019, 20, 23)",o:["पोषण से","श्वसन से","उत्सर्जन से","परिवहन से"],a:2},
+ {q:"बोमेन-सम्पुट भाग है (2017)",o:["पित्तवाहिनी का","अग्न्याशय वाहिनी का","प्रोस्टेट ग्रन्थि का","वृक्क नलिका का"],a:3},
+ {q:"गर्मियों के दिनों में किस कारण दोपहर में पौधे मुरझा जाते हैं? (2017)",o:["वाष्पोत्सर्जन की कमी के कारण","वाष्पोत्सर्जन की अधिकता के कारण","प्रकाश संश्लेषण की कमी के कारण","प्रकाश-संश्लेषण की अधिकता के कारण"],a:1},
+ {q:"कूपिका (वायु कोष्ठिका) पायी जाती है- (2023)",o:["यकृत में","फेफड़ों में","आमाशय में","जीभ में"],a:1},
+ {q:"कोशिकीय प्रक्रमों में ऊर्जा मुद्रा है। (2019)",o:["माइटोकॉण्ड्रिया","ए०टी०पी०","ग्लूकोज","पायरुवेट"],a:1},
+ {q:"वह प्रक्रियाएँ जिनमें जटिल कार्बनिक अणु सरल अणुओं में टूटते हैं (2022)",o:["उपचयी अभिक्रियाएँ","अपचयी अभिक्रियाएँ","(a) तथा (b) दोनों","सामान्य अभिक्रियाएँ"],a:1},
+ {q:"पित्तरस का स्राव होता है (2019, 23)",o:["पित्ताशय में","यकृत में","अग्न्याशय में","आमाशय में"],a:1},
+ {q:"केवल जल में घुलनशील होता है। (2019)",o:["विटामिन A","विटामिन D","विटामिन K","विटामिन C"],a:3},
+ {q:"चर्मदाह या पैलाग्रा रोग निम्नलिखित में से किस विटामिन की कमी से होता है? (2022)",o:["विटामिन B1","विटामिन B2","विटामिन B5","विटामिन B12"],a:2,n:"पैलाग्रा वास्तव में विटामिन B3 (नियासिन) की कमी से होता है, जो विकल्पों में नहीं है। यहाँ स्रोत की उत्तर-कुंजी के अनुसार (c) रखा गया है।"},
+ {q:"ATP तथा NADP·2H का निर्माण होता है (2019)",o:["माइटोकॉण्ड्रिया में","क्लोरोप्लास्ट में","पेरॉक्सीसोम्स में","लायसोसोम्स में"],a:1},
+ {q:"केवल न्यूक्लिक अम्ल तथा प्रोटीन्स के बने होते हैं (2019)",o:["जीवाणु","क्लोरोप्लास्ट","विषाणु","प्रायन्स"],a:2},
+ {q:"द्वार कोशिकायें पायी जाती हैं (2020)",o:["जड़ों में","रन्ध्रों में","वात रन्ध्रों में","इन सभी में"],a:1},
+ {q:"मूत्र निर्माण होता है (2022)",o:["वृक्क में","यकृत में","प्लीहा में","हृदय में"],a:0},
+ {q:"लार में कौन-सा एन्जाइम पाया जाता है? (2022)",o:["पेप्सिन","एमिलेस","ट्रिप्सिन","लाइपेस"],a:1},
+ {q:"प्रकाश संश्लेषण प्रक्रम के दौरान क्या नहीं संश्लेषित होता है? (2023)",o:["ऑक्सीजन","CO₂","जल","ग्लूकोज़"],a:1},
+ {q:"किण्वन के बारे में निम्न में से कौन-सा कथन सत्य नहीं है? (2023)",o:["यह ऑक्सीजन की अनुपस्थिति में होता है","यह प्रक्रम सामान्यतः यीस्ट में होता है","इस क्रिया में पाइरुवेट या पाइरुविक अम्ल CO₂ व इथेनॉल में परिवर्तित होता है","यह क्रिया माइटोकॉण्ड्रिया में सम्पन्न होती है"],a:3},
+ {q:"वह जैव प्रक्रम जिसके द्वारा हानिकारक पदार्थों का निष्कासन शरीर से होता है, है (2023)",o:["जनन","उत्सर्जन","पाचन","परिसंचरण"],a:1}
+];
+
+const MODELS = [
+  {id:"m1",title:"मॉडल टेस्ट 1",sub:"अध्याय 6 — नियंत्रण एवं समन्वय",icon:"🧠",qs:CH6},
+  {id:"m2",title:"मॉडल टेस्ट 2",sub:"अध्याय 5 — जैव प्रक्रम (भाग 1: प्रश्न 1–31)",icon:"🌿",qs:CH5.slice(0,31)},
+  {id:"m3",title:"मॉडल टेस्ट 3",sub:"अध्याय 5 — जैव प्रक्रम (भाग 2: प्रश्न 32–62)",icon:"🫀",qs:CH5.slice(31)}
+];
+const L = ["A","B","C","D"];
+
+/* ===================== STATE ===================== */
+let S = {};
+let timerId = null;
+let pendingModel = null;
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const fmt = s => String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+
+/* ===================== HOME ===================== */
+function renderModels(){
+  $("modelGrid").innerHTML = MODELS.map((m,i)=>{
+    const best = store.get("best_"+m.id);
+    return `<div class="card">
+      <div class="card-top">
+        <span class="num en">0${i+1}</span>
+        <div class="ico">${m.icon}</div>
+        <h3>${m.title}</h3>
+        <p>${m.sub}</p>
+      </div>
+      <div class="card-body">
+        <div class="meta">
+          <div><b>${m.qs.length}</b><small>प्रश्न</small></div>
+          <div><b>${m.qs.length}</b><small>मिनट</small></div>
+          <div><b>${m.qs.length}</b><small>अंक</small></div>
+        </div>
+        <div class="best">${best!=null?`🏅 आपका सर्वश्रेष्ठ: <b>${best}/${m.qs.length}</b>`:"अभी तक प्रयास नहीं किया"}</div>
+        <button class="btn btn-or" onclick="openStart(${i})">टेस्ट शुरू करें →</button>
+      </div></div>`;
+  }).join("");
+  const io = new IntersectionObserver(es=>es.forEach((e,k)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add("show"),k*150);io.unobserve(e.target)}
+  }),{threshold:.15});
+  document.querySelectorAll(".card").forEach(c=>io.observe(c));
+}
+
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo({top:0});
+}
+function goHome(){clearInterval(timerId);show("home");renderModels()}
+function goDashboard(){
+  goHome();
+  setTimeout(()=>$("models").scrollIntoView({behavior:"smooth"}),150);
+}
+
+function openStart(i){
+  pendingModel = i;
+  const m = MODELS[i];
+  $("smIcon").textContent = m.icon;
+  $("smTitle").textContent = m.title;
+  $("smInfo").textContent = `${m.sub} • ${m.qs.length} प्रश्न • ${m.qs.length} मिनट`;
+  $("nameInput").value = store.get("name") || "";
+  openModal("startModal");
+  setTimeout(()=>$("nameInput").focus(),300);
+}
+function openModal(id){$(id).classList.add("open")}
+function closeModal(id){$(id).classList.remove("open")}
+
+/* ===================== TEST ===================== */
+function beginTest(){
+  const name = $("nameInput").value.trim() || "Student";
+  store.set("name",name);
+  closeModal("startModal");
+  const m = MODELS[pendingModel];
+  const n = m.qs.length;
+  S = {mi:pendingModel,m,name,idx:0,ans:Array(n).fill(null),mark:Array(n).fill(false),
+       seen:Array(n).fill(false),total:n*60,left:n*60,done:false};
+  $("tTitle").textContent = m.title;
+  $("tSub").textContent = m.sub;
+  buildGrid();
+  show("test");
+  renderQ();
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timerId);
+  updTimer();
+  timerId = setInterval(()=>{
+    S.left--;
+    updTimer();
+    if(S.left<=0){clearInterval(timerId);submitTest(true)}
+  },1000);
+}
+function updTimer(){
+  $("tTime").textContent = fmt(Math.max(S.left,0));
+  $("timer").classList.toggle("low",S.left<=60);
+}
+
+function buildGrid(){
+  $("grid").innerHTML = S.m.qs.map((_,i)=>`<button class="pb" onclick="jump(${i})">${i+1}</button>`).join("");
+}
+
+function renderQ(){
+  const i = S.idx, q = S.m.qs[i], n = S.m.qs.length;
+  S.seen[i] = true;
+  const card = $("qcard");
+  card.classList.remove("q-anim"); void card.offsetWidth; card.classList.add("q-anim");
+  $("qNo").textContent = `प्रश्न ${i+1} / ${n}`;
+  $("qText").textContent = q.q;
+  $("opts").innerHTML = q.o.map((o,k)=>
+    `<button class="opt ${S.ans[i]===k?"sel":""}" onclick="pick(${k})"><span class="l">${L[k]}</span><span>${o}</span></button>`).join("");
+  $("markTag").classList.toggle("on",S.mark[i]);
+  $("prevBtn").disabled = i===0;
+  $("prevBtn").style.opacity = i===0?.4:1;
+  $("nextBtn").textContent = i===n-1?"समाप्त ✓":"अगला →";
+  updPalette();
+}
+
+function pick(k){
+  S.ans[S.idx] = k;
+  document.querySelectorAll(".opt").forEach((b,j)=>b.classList.toggle("sel",j===k));
+  updPalette();
+}
+function clearAns(){S.ans[S.idx]=null;renderQ()}
+function toggleMark(){S.mark[S.idx]=!S.mark[S.idx];$("markTag").classList.toggle("on",S.mark[S.idx]);updPalette()}
+function go(d){
+  const n = S.m.qs.length;
+  if(d>0 && S.idx===n-1){askSubmit();return}
+  S.idx = Math.min(Math.max(S.idx+d,0),n-1);
+  renderQ();
+}
+function jump(i){S.idx=i;renderQ();togglePalette(false)}
+
+function updPalette(){
+  const btns = $("grid").children;
+  let a=0,mk=0;
+  S.m.qs.forEach((_,i)=>{
+    const b = btns[i];
+    b.className = "pb";
+    if(S.mark[i]){b.classList.add("mk");mk++}
+    else if(S.ans[i]!==null) b.classList.add("ans");
+    else if(S.seen[i]) b.classList.add("skip");
+    if(S.ans[i]!==null && S.mark[i]) {} 
+    if(S.ans[i]!==null) a++;
+    if(i===S.idx) b.classList.add("cur");
+  });
+  $("cAns").textContent=a; $("cMk").textContent=mk; $("cLeft").textContent=S.m.qs.length-a;
+  $("prog").style.width = (a/S.m.qs.length*100)+"%";
+}
+function togglePalette(o){$("palette").classList.toggle("open",o);$("overlay").classList.toggle("open",o)}
+
+function askSubmit(){
+  const a = S.ans.filter(x=>x!==null).length;
+  $("smA").textContent=a; $("smM").textContent=S.mark.filter(Boolean).length; $("smL").textContent=S.m.qs.length-a;
+  togglePalette(false);
+  openModal("submitModal");
+}
+
+/* ===================== RESULT ===================== */
+function submitTest(auto){
+  if(S.done) return;
+  S.done = true;
+  clearInterval(timerId);
+  closeModal("submitModal");
+  const qs = S.m.qs;
+  let c=0,w=0,s=0;
+  qs.forEach((q,i)=>{ if(S.ans[i]===null)s++; else if(S.ans[i]===q.a)c++; else w++; });
+  const pct = Math.round(c/qs.length*100);
+  const best = store.get("best_"+S.m.id);
+  if(best==null || c>best) store.set("best_"+S.m.id,c);
+
+  $("rName").textContent = S.name;
+  $("rModel").textContent = (auto?"⏰ समय समाप्त — टेस्ट अपने आप सबमिट हुआ • ":"")+S.m.title+" • "+S.m.sub;
+  $("rC").textContent=c; $("rW").textContent=w; $("rS").textContent=s;
+  $("rT").textContent = fmt(S.total-Math.max(S.left,0));
+  $("rRemark").textContent =
+    pct>=90?"🏆 शानदार! आप सच में Topper हैं!":
+    pct>=75?"🌟 बहुत बढ़िया! थोड़ी और मेहनत, फिर टॉप!":
+    pct>=50?"👍 अच्छा प्रयास! गलत प्रश्नों को दोबारा पढ़ें।":
+            "💪 हिम्मत मत हारिए! अभ्यास से ही सफलता मिलेगी।";
+
+  show("result");
+  // animated ring + counter
+  const r=80, C=2*Math.PI*r, fg=$("ringFg");
+  fg.style.strokeDasharray=C; fg.style.strokeDashoffset=C;
+  setTimeout(()=>fg.style.strokeDashoffset = C*(1-pct/100),100);
+  let cur=0; const step=Math.max(1,Math.ceil(pct/40));
+  const t=setInterval(()=>{cur=Math.min(cur+step,pct);$("rPct").textContent=cur+"%";if(cur>=pct)clearInterval(t)},35);
+  $("rScore").textContent = `${c} / ${qs.length} अंक`;
+  $("fullBanner").classList.toggle("on",c===qs.length);
+  if(c===qs.length) flowerRain();
+  else if(pct>=75) confetti();
+
+  document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("on",b.dataset.f==="all"));
+  renderReview("all");
+}
+
+function renderReview(f){
+  const html = S.m.qs.map((q,i)=>{
+    const u=S.ans[i], st = u===null?"s":(u===q.a?"c":"w");
+    if(f!=="all" && f!==st) return "";
+    const lab = st==="c"?"✔ सही":st==="w"?"✖ गलत":"— छोड़ा";
+    return `<div class="rv ${st}">
+      <div class="h"><b>प्रश्न ${i+1}</b><span class="st ${st}">${lab}</span></div>
+      <div class="qt">${q.q}</div>
+      <ul>${q.o.map((o,k)=>`<li class="${k===q.a?"right":(k===u?"wrong":"")}">(${String.fromCharCode(97+k)}) ${o}</li>`).join("")}</ul>
+      ${q.n?`<div class="note">📌 नोट: ${q.n}</div>`:""}
+    </div>`;
+  }).join("");
+  $("review").innerHTML = html || `<p style="text-align:center;color:var(--gray)">इस श्रेणी में कोई प्रश्न नहीं है।</p>`;
+}
+$("filters").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#filters button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); renderReview(b.dataset.f);
+});
+
+function retry(){pendingModel=S.mi;openStart(S.mi)}
+
+/* केसरिया फूलों की बारिश — पूरे अंक आने पर */
+function flowerSVG(petal,inner,center){
+  let p="";
+  for(let i=0;i<12;i++) p+=`<ellipse cx="50" cy="22" rx="11" ry="22" fill="${petal}" transform="rotate(${i*30} 50 50)"/>`;
+  for(let i=0;i<10;i++) p+=`<ellipse cx="50" cy="32" rx="8" ry="16" fill="${inner}" transform="rotate(${i*36+18} 50 50)"/>`;
+  p+=`<circle cx="50" cy="50" r="12" fill="${center}"/>`;
+  return "data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${p}</svg>`);
+}
+const FLOWERS=[
+  flowerSVG("#ff9933","#ffb347","#e65c00"),
+  flowerSVG("#ff7f00","#ffa64d","#cc4a00"),
+  flowerSVG("#ffa500","#ffc04d","#ff6a00"),
+  flowerSVG("#ff8c1a","#ffcc80","#b34700")
+];
+function flowerRain(){
+  const end=Date.now()+7000;
+  (function wave(){
+    for(let i=0;i<14;i++){
+      const d=document.createElement("div");
+      d.className="flower";
+      const size=22+Math.random()*30;
+      d.style.width=size+"px";
+      d.style.left=(Math.random()*100)+"vw";
+      d.style.setProperty("--sx",(20+Math.random()*50)*(Math.random()<.5?-1:1)+"px");
+      const dur=4+Math.random()*3;
+      d.style.animationDuration=dur+"s";
+      d.style.animationDelay=(Math.random()*.5)+"s";
+      d.style.opacity=.75+Math.random()*.25;
+      const img=document.createElement("img");
+      img.src=FLOWERS[i%FLOWERS.length];img.alt="";
+      img.style.animationDuration=(2+Math.random()*3)+"s";
+      d.appendChild(img);
+      document.body.appendChild(d);
+      setTimeout(()=>d.remove(),(dur+1)*1000);
+    }
+    if(Date.now()<end) setTimeout(wave,350);
+  })();
+}
+
+function confetti(){
+  const cols=["#ff6a00","#111","#ff9a2e","#ffffff","#ffd166"];
+  for(let i=0;i<90;i++){
+    const d=document.createElement("div");
+    d.className="cf";
+    d.style.left=Math.random()*100+"vw";
+    d.style.background=cols[i%cols.length];
+    d.style.border="1px solid #eee";
+    d.style.animationDuration=(2+Math.random()*2.5)+"s";
+    d.style.animationDelay=Math.random()*.6+"s";
+    d.style.borderRadius=Math.random()>.5?"50%":"2px";
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),5500);
+  }
+}
+
+/* ===================== KEYBOARD ===================== */
+document.addEventListener("keydown",e=>{
+  if(document.querySelector(".modal.open")){
+    if(e.key==="Enter" && $("startModal").classList.contains("open")) beginTest();
+    if(e.key==="Escape") document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));
+    return;
+  }
+  if(!$("test").classList.contains("active")) return;
+  if(["1","2","3","4"].includes(e.key)) pick(+e.key-1);
+  if(e.key==="ArrowRight") go(1);
+  if(e.key==="ArrowLeft") go(-1);
+});
+window.addEventListener("beforeunload",e=>{
+  if($("test").classList.contains("active") && !S.done){e.preventDefault();e.returnValue=""}
+});
+
+renderModels();
+</script>
+</body>
+</html>
